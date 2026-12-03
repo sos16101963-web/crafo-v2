@@ -93,9 +93,68 @@ export async function POST(req: Request) {
       )
       .join("\n");
 
-    const noteLine = note?.trim() ? `\n💌 <b>Листівка / Коментар:</b> ${note.trim()}` : "";
+    const itemsPlain = items
+      .map((it) => `${it.name} × ${it.qty} (${it.price * it.qty} ₴)`)
+      .join("\n");
 
-    const message = `🍫 <b>НОВЕ ЗАМОВЛЕННЯ НА САЙТІ CRAFO!</b>
+    // Автоматичний запис замовлення у Google Таблицю (Apps Script Web App)
+    let sheetSaved = false;
+    let orderNumber = "";
+    const sheetsWebhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim();
+    const sheetsWebhookSecret = process.env.GOOGLE_SHEETS_WEBHOOK_SECRET?.trim() || "";
+
+    if (sheetsWebhookUrl) {
+      try {
+        const sheetRes = await fetch(sheetsWebhookUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          redirect: "follow",
+          signal: AbortSignal.timeout(6500),
+          body: JSON.stringify({
+            secret: sheetsWebhookSecret,
+            createdAt: now,
+            name: name.trim(),
+            phone: phone.trim(),
+            city: displayCity,
+            itemsText: itemsPlain,
+            note: note?.trim() || "",
+            total,
+            source: trafficSource,
+            device: device.replace(/^[^\s]+\s+/, ""),
+            locale: locale === "ru" ? "RU" : "UK",
+          }),
+        });
+
+        const rawText = await sheetRes.text();
+        try {
+          const parsed = JSON.parse(rawText) as { ok?: boolean; orderNumber?: string };
+          if (parsed.ok) {
+            sheetSaved = true;
+            orderNumber = parsed.orderNumber || "";
+          } else {
+            console.error("Google Sheets webhook returned error:", parsed);
+          }
+        } catch {
+          if (sheetRes.ok) {
+            sheetSaved = true;
+          } else {
+            console.error("Google Sheets non-JSON response:", sheetRes.status, rawText.slice(0, 200));
+          }
+        }
+      } catch (sheetErr) {
+        console.error("Google Sheets sync failed (continuing to Telegram):", sheetErr);
+      }
+    }
+
+    const noteLine = note?.trim() ? `\n💌 <b>Листівка / Коментар:</b> ${note.trim()}` : "";
+    const orderBadge = orderNumber ? ` ${orderNumber}` : "";
+    const sheetStatusLine = sheetsWebhookUrl
+      ? sheetSaved
+        ? `\n📊 <b>Google Таблиця:</b> ✅ Записано${orderNumber ? ` (${orderNumber})` : ""}`
+        : `\n📊 <b>Google Таблиця:</b> ⚠️ Не вдалося записати — внесіть вручну`
+      : "";
+
+    const message = `🍫 <b>НОВЕ ЗАМОВЛЕННЯ${orderBadge} НА САЙТІ CRAFO!</b>
 ━━━━━━━━━━━━━━━━━━━━
 👤 <b>Клієнт:</b> ${name}
 📞 <b>Телефон:</b> <a href="tel:${phone}">${phone}</a>
@@ -111,7 +170,7 @@ ${itemsText}${noteLine}
 
 💰 <b>Разом до сплати:</b> <b>${total} ₴</b>
 🕐 <b>Час:</b> ${now}
-🌐 <b>Мова замовлення:</b> ${locale === "ru" ? "RU" : "UK"}
+🌐 <b>Мова замовлення:</b> ${locale === "ru" ? "RU" : "UK"}${sheetStatusLine}
 ━━━━━━━━━━━━━━━━━━━━
 🔗 <i>Сайт: crafo.com.ua</i>`;
 
@@ -133,15 +192,29 @@ ${itemsText}${noteLine}
       const tgJson = await tgRes.json();
       if (!tgRes.ok || !tgJson.ok) {
         console.error("Telegram API Error:", tgJson);
-        return NextResponse.json({ ok: false, error: tgJson });
+        return NextResponse.json({ ok: false, error: tgJson, sheetSaved, orderNumber });
       }
-      return NextResponse.json({ ok: true, sent: true, message_id: tgJson.result?.message_id });
+      return NextResponse.json({
+        ok: true,
+        sent: true,
+        sheetSaved,
+        orderNumber,
+        message_id: tgJson.result?.message_id,
+      });
     } else {
       console.warn(
         "TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID not set. Order logged:",
         { name, phone, total }
       );
-      return NextResponse.json({ ok: false, error: "Credentials missing", botTokenSet: Boolean(botToken), chatIdSet: Boolean(chatId) });
+      return NextResponse.json({
+        ok: sheetSaved,
+        sent: false,
+        sheetSaved,
+        orderNumber,
+        error: sheetSaved ? undefined : "Credentials missing",
+        botTokenSet: Boolean(botToken),
+        chatIdSet: Boolean(chatId),
+      });
     }
   } catch (error) {
     console.error("Order processing error:", error);
