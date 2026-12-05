@@ -16,7 +16,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "Googlebot",
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/crm"],
       },
       {
         userAgent: "Googlebot-Image",
@@ -25,47 +25,47 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "Google-Extended",
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/crm"],
       },
       {
         userAgent: "Bingbot",
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/crm"],
       },
       {
         userAgent: "Applebot",
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/crm"],
       },
       {
         userAgent: "GPTBot",
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/crm"],
       },
       {
         userAgent: "OAI-SearchBot",
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/crm"],
       },
       {
         userAgent: "PerplexityBot",
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/crm"],
       },
       {
         userAgent: "ClaudeBot",
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/crm"],
       },
       {
         userAgent: "Yandex",
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/crm"],
       },
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/crm"],
       },
     ],
     sitemap: `${site.url}/sitemap.xml`,
