@@ -5,6 +5,7 @@ import type { Locale } from "./i18n";
 export const PRODUCT_SLUGS: Record<Locale, Record<string, string>> = {
   uk: {
     "cheese-gran": "gran-nasolody",
+    "set-twentyfour": "grand-kolektsiya-24",
     "set-sixteen": "sviato-bez-povodu",
     "set-twelve": "melodiya-kokhannya",
     "set-nine": "palitra-smakiv",
@@ -28,6 +29,7 @@ export const PRODUCT_SLUGS: Record<Locale, Record<string, string>> = {
   },
   ru: {
     "cheese-gran": "gran-naslazhdeniya",
+    "set-twentyfour": "grand-kollektsiya-24",
     "set-sixteen": "prazdnik-bez-povoda",
     "set-twelve": "melodiya-lyubvi",
     "set-nine": "palitra-vkusov",

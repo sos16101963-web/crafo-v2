@@ -35,7 +35,7 @@ export function GET() {
       (ch) => `- [${ch.breadcrumbLabel.uk}](${site.url}/3d/${ch.slug.uk}): ${ch.description.uk}`,
     ),
     "",
-    "## Актуальний каталог усіх 21 наборів (UAH)",
+    `## Актуальний каталог усіх ${ukItems.length} наборів (UAH)`,
     ...ukItems.map((item) => {
       const url = `${site.url}/podarunky/${PRODUCT_SLUGS.uk[item.id]}`;
       const variantText = item.variants?.length
