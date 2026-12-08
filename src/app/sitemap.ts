@@ -10,7 +10,7 @@ import { SHOWCASE_SEO_CHAPTERS } from "@/lib/showcase/seoChapters";
  * Останній реліз контенту та технічного SEO для комерційних сторінок сайту.
  * Фіксована дата запобігає знеціненню тега <lastmod> пошуковими роботами Google.
  */
-const CONTENT_UPDATE_DATE = new Date("2026-12-06T15:30:00.000Z");
+const CONTENT_UPDATE_DATE = new Date("2026-12-09T00:00:00.000Z");
 
 interface PagePairOptions {
   ukPath: string;

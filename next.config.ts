@@ -46,6 +46,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/podarunky/galaktika-zhelaniy",
+        destination: "/podarunky/halaktyka-bazhan",
+        permanent: true,
+      },
+      {
         source: "/images/shokolad-ruchnoy-raboty-harkov-master-aleksandr-nabor-6-konfet.webp-21",
         destination: "/images/shokolad-ruchnoy-raboty-harkov-master-aleksandr-nabor-6-konfet.webp",
         permanent: true,

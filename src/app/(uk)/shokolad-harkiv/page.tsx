@@ -5,9 +5,9 @@ import { innerMeta } from "@/lib/inner-meta";
 export const metadata: Metadata = innerMeta("uk", {
   path: "/shokolad-harkiv",
   altPath: "/ru/shokolad-harkov",
-  title: "Шоколад ручної роботи в Харкові з Callebaut",
+  title: "Шоколад ручної роботи від 130 ₴ — 100% Callebaut, доставка сьогодні | Харків і Україна",
   description:
-    "Шоколад ручної роботи в Харкові: авторські цукерки, плитки та букети з бельгійського Callebaut. Доставка у день замовлення по всіх районах міста.",
+    "Купити шоколад ручної роботи в Харкові та з доставкою по Україні: 22 авторські набори цукерок (до 24 шт.), сирний шоколад, плитки та букети з 100% Callebaut. Свіжа партія, листівка безкоштовно!",
 });
 
 export default function Page() {

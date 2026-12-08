@@ -13,6 +13,15 @@
 
 ## Журнал изменений и деплоев
 
+### 2026-12-09 — SEO-пакет по итогам аудита Google Search Console (Рождество и Новый год 2027, рост CTR, корпоративный раздел, 301-редирект)
+- **Основание (данные GSC):** 348 кликов и 13 470 показов за 28 дней; запрос `шоколад ручної роботи` на 4.9 позиции (126 показов, 0% CTR из-за сухого Title); высокий спрос на `їстівні корпоративні подарунки` (позиция 20–26); сезонный переход от Дня св. Николая к Рождеству и Новому году 2027.
+- **Что сделано (0 КБ клиентского JS — Mobile PageSpeed 99/100 сохранён):**
+  - Добавлены новые сезонные SEO-статьи UK (`/blog/podarunky-na-rizdvo-ta-novyi-rik-2027-shokolad`) и RU (`/ru/blog/podarki-na-rozhdestvo-i-novyy-god-2027-shokolad`) в `src/lib/blog-uk.ts`, `src/lib/blog-ru.ts` и `src/lib/pages.ts` — с подборкой по бюджету, новым флагманом «Гранд Колекція» (24 шт., 700 ₴), сырной «Грань насолоди» и внутренней перелинковкой на `/podarunky/rozmova-po-dushakh`.
+  - Усилены кликабельные `Title`/`Description` с ценой `від 130 ₴`, `100% Callebaut` и `доставка сьогодні` на `/shokolad-harkiv`, `/ru/shokolad-harkov`, `/tsukerky-ruchnoi-roboty-harkiv`, `/korporatyvni-podary` и `/ru/korporativnye-podary`.
+  - Обновлён контент `src/components/site/pages/corporate-page.tsx` под «Їстівні корпоративні подарунки на Різдво та Новий рік 2027» с включением VIP-набора 24 шт. (700 ₴) и сырной коллекции.
+  - В `next.config.ts` добавлен 301-редирект `/podarunky/galaktika-zhelaniy` → `/podarunky/halaktyka-bazhan`; в `src/app/sitemap.ts` обновлена дата `2026-12-09`.
+- **Проверка:** `npx.cmd tsc --noEmit`, `npm.cmd run build`, деплой в `origin/main`, живая проверка новых страниц + отправка IndexNow.
+
 ### 2026-12-08 — Исправление передачи событий GA4 (`dataLayer.push(arguments)`) + оптимизация настроек GA4 (`G-KN1ZWRMSWZ`)
 - **Причина:** При аудите GA4 обнаружено, что с 1–2 декабря после переезда на `crafo-v2` трафик в GA4 упал до нуля. Причина — в `src/components/site/analytics.tsx` обёртка `gtag(...args)` передавала в `window.dataLayer` обычный массив `args` вместо нативного объекта `arguments`, из-за чего `gtag.js` молча игнорировал `js`, `config` и все события.
 - **Что исправлено:**

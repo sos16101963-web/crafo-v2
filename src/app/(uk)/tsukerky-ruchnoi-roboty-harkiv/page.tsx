@@ -5,9 +5,9 @@ import { innerMeta } from "@/lib/inner-meta";
 export const metadata: Metadata = innerMeta("uk", {
   path: "/tsukerky-ruchnoi-roboty-harkiv",
   altPath: "/ru/konfety-ruchnoy-raboty-harkov",
-  title: "Купити цукерки ручної роботи у Харкові від 130 ₴ | CraftChoco",
+  title: "Цукерки ручної роботи від 130 ₴ — 100% Callebaut, 22 набори (до 24 шт.) | CraftChoco",
   description:
-    "Купити крафтові шоколадні цукерки ручної роботи у Харкові з бельгійського Callebaut від 130 ₴: свіжі фруктові ганаші та ручний розпис. Доставка день у день!",
+    "Купити шоколадні цукерки ручної роботи в Харкові та Україні від 130 ₴: свіжі фруктові ганаші, сирна колекція гурме та набір 24 шт. «Гранд Колекція». Доставка день у день, листівка безкоштовно!",
 });
 
 export default function Page() {

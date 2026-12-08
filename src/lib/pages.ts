@@ -29,6 +29,7 @@ export const INNER_PAGES: Record<string, PagePair> = {
 
 /** Мовні пари слагов статей блогу (1-to-1 відповідність, без колізій за датою) */
 export const BLOG_SLUG_PAIRS: ReadonlyArray<{ uk: string; ru: string }> = [
+  { uk: "podarunky-na-rizdvo-ta-novyi-rik-2027-shokolad", ru: "podarki-na-rozhdestvo-i-novyy-god-2027-shokolad" },
   { uk: "syrni-shokoladni-tsukerky-kharkiv", ru: "syrnye-shokoladnye-konfety-kharkov" },
   { uk: "yak-zberihaty-shokolad", ru: "kak-khranit-shokolad" },
   { uk: "chomu-callebaut", ru: "pochemu-callebaut" },
@@ -44,7 +45,7 @@ export const BLOG_SLUG_PAIRS: ReadonlyArray<{ uk: string; ru: string }> = [
   { uk: "podarunok-choloviku-u-yakoho-vse-ye-shokolad", ru: "podarok-muzhchine-u-kotorogo-vse-est-shokolad" },
 ];
 
-export const BLOG_UPDATED_DATE = "2026-11-04";
+export const BLOG_UPDATED_DATE = "2026-12-09";
 
 const UPDATED_UK_BLOG_SLUGS = new Set([
   "podarunok-choloviku-u-yakoho-vse-ye-shokolad",
