@@ -88,8 +88,10 @@ export function Analytics() {
 
       if (GA_ID) {
         w.dataLayer = w.dataLayer || [];
-        w.gtag = function gtag(...args: unknown[]) {
-          w.dataLayer!.push(args);
+        // gtag.js требует именно объект arguments (не массив ...args), иначе события молча игнорируются
+        w.gtag = function gtag() {
+          // eslint-disable-next-line prefer-rest-params
+          w.dataLayer!.push(arguments);
         };
         w.gtag("js", new Date());
         w.gtag("config", GA_ID, { currency: "UAH" });

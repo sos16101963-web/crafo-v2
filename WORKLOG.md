@@ -13,6 +13,13 @@
 
 ## Журнал изменений и деплоев
 
+### 2026-12-08 — Исправление передачи событий GA4 (`dataLayer.push(arguments)`) + оптимизация настроек GA4 (`G-KN1ZWRMSWZ`)
+- **Причина:** При аудите GA4 обнаружено, что с 1–2 декабря после переезда на `crafo-v2` трафик в GA4 упал до нуля. Причина — в `src/components/site/analytics.tsx` обёртка `gtag(...args)` передавала в `window.dataLayer` обычный массив `args` вместо нативного объекта `arguments`, из-за чего `gtag.js` молча игнорировал `js`, `config` и все события.
+- **Что исправлено:**
+  - `src/components/site/analytics.tsx`: заменено на `w.dataLayer!.push(arguments)` (с сохранением отложенной загрузки на первый жест, Mobile PageSpeed 99/100 не затронут).
+  - В Google Analytics 4 (`G-KN1ZWRMSWZ`): увеличено хранение данных о событиях до 14 месяцев, включены Google Signals и отмечены ключевые события (`add_to_cart`, `begin_checkout`, `quick_order_click`, `contact_click`).
+- **Проверка:** `npx.cmd tsc --noEmit`, `npm.cmd run build`, деплой в `origin/main` и живая проверка сетевого запроса `g/collect` в GA4.
+
 ### 2026-12-06 — Новый флагманский престижный набор на 24 конфеты «Гранд Колекція» / «Гранд Коллекция» (700 ₴ · 240 г)
 - **Что добавлено:**
   - Новая товарная позиция `set-twentyfour` на 2-й позиции каталога (UK: `/podarunky/grand-kolektsiya-24`, RU: `/ru/podarunky/grand-kollektsiya-24`) — цена **700 ₴**, вес **240 г · 24 конфеты**, 8 авторских начинок по 3 шт., эмоциональное статусно-престижное описание в `src/lib/products-uk.ts` и `src/lib/products.ts`.
