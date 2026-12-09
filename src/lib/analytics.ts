@@ -14,6 +14,12 @@ export function trackEvent(name: string, params: EventParams = {}) {
   try {
     window.gtag?.("event", name, params);
     window.clarity?.("event", name);
+    if (name === "contact_click") {
+      trackFb("Contact", {
+        content_name: String(params.channel ?? params.label ?? "contact"),
+        content_category: String(params.source ?? "site_contact"),
+      });
+    }
   } catch {
     /* аналитика не должна ломать сайт */
   }
@@ -38,6 +44,13 @@ export function trackIntent(
   if (typeof window === "undefined") return;
   try {
     trackEvent("quick_order_click", { channel, product: productName, price });
+    if (channel === "viber" || channel === "telegram" || channel === "phone") {
+      trackFb("Contact", {
+        content_name: productName || channel,
+        content_category: channel,
+        ...(price ? { value: price, currency: "UAH" } : {}),
+      });
+    }
 
     let source = "Прямий перехід на сайт";
     try {
