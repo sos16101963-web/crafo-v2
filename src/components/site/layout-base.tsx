@@ -3,6 +3,7 @@ import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "../../app/globals.css";
 import { LazyToaster } from "@/components/site/lazy-toaster";
+import { QuickOrderHost } from "@/components/site/quick-order-host";
 import { Analytics } from "@/components/site/analytics";
 import { SiteShell } from "@/components/site/site-shell";
 import { dictionaries } from "@/lib/i18n";
@@ -94,6 +95,7 @@ export function RootLayoutBase({ locale, children }: { locale: Locale; children:
         <SpeculationRules />
         {children}
         <LazyToaster />
+        <QuickOrderHost />
         <Analytics />
         {isVercel && (
           <>

@@ -13,6 +13,15 @@
 
 ## Журнал изменений и деплоев
 
+### 2026-12-10 — Обязательный телефон для «Быстрого заказа» (Viber / Telegram) + запись в CRM, Google Таблицу и Meta Pixel `Purchase`
+- **Проблема:** Клиенты из Facebook In-App Browser нажимали «Быстрый заказ» (Viber/Telegram), в бот улетало пустое уведомление без контактов, а сам мессенджер часто блокировался встроенным браузером Facebook — горячие заказы на 336–880 ₴ терялись.
+- **Решение (0 КБ на старте — модалка грузится лениво только по клику):**
+  - Созданы `src/store/quick-order.ts`, `src/components/site/quick-order-modal.tsx` и `src/components/site/quick-order-host.tsx` (подключён в `layout-base.tsx`).
+  - Кнопки «Быстрый заказ» (Viber / Telegram) в `quick-order-buttons.tsx`, `product-card.tsx`, `product-card-dialog.tsx` и `product-hero-interactive.tsx` теперь открывают компактную форму с **обязательным номером телефона** (минимум 9 цифр; кнопка заблокирована, пока телефон не введён) и выбором мессенджера (Viber / Telegram).
+  - После ввода телефона заказ уходит в `/api/checkout` (сразу в Telegram с телефоном, Google Таблицу и `/crm`), а также отправляет реальный `Purchase` + `Contact` в Meta Pixel и `purchase` в GA4.
+  - В `src/lib/analytics.ts` отключена отправка пустых уведомлений без телефона в Telegram-бот.
+- **Проверка:** `npx.cmd tsc --noEmit`, `npm.cmd run build`, деплой в `origin/main` и живая проверка на `https://crafo.com.ua/`.
+
 ### 2026-12-09 — Событие Meta Pixel `Contact` для всех кликов по Viber, Telegram и телефону
 - **Контекст:** В Facebook Ads Manager кампании фиксировали `AddToCart`, но не видели прямые переходы клиентов в Viber, Telegram и звонки с карточек товаров, контактов и корпоративного раздела.
 - **Что сделано:**

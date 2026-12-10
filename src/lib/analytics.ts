@@ -52,6 +52,12 @@ export function trackIntent(
       });
     }
 
+    // Не отправляем в Telegram-бот пустые уведомления «Быстрый заказ» без телефона клиента:
+    // все быстрые заказы Viber/Telegram теперь проходят через форму с обязательным телефоном и /api/checkout.
+    if (channel === "viber" || channel === "telegram" || channel === "phone") {
+      return;
+    }
+
     let source = "Прямий перехід на сайт";
     try {
       const stored = sessionStorage.getItem("crafo_traffic_source");

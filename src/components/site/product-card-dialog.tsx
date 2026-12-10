@@ -8,6 +8,7 @@ import type { ProductVariant } from "@/lib/products";
 import type { Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import { trackIntent } from "@/lib/analytics";
+import { useQuickOrder } from "@/store/quick-order";
 import { Stars } from "./stars";
 import type { CardProduct } from "./product-card";
 
@@ -77,6 +78,7 @@ export function ProductCardDialog({
   onAddAndClose: () => void;
 }) {
   const c = DIALOG_COPY[locale];
+  const openQuickOrder = useQuickOrder((s) => s.openQuickOrder);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -213,24 +215,26 @@ export function ProductCardDialog({
                   {locale === "uk" ? "Швидке замовлення в 1 клік:" : "Быстрый заказ в 1 клик:"}
                 </p>
                 <div className="grid grid-cols-2 gap-2">
-                  <a
-                    href={site.messengers[0].href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackIntent("viber", activeName, activePrice)}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onOpenChange(false);
+                      openQuickOrder({ productName: activeName, price: activePrice, channel: "viber", locale });
+                    }}
                     className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#7360f2]/30 bg-[#7360f2]/10 py-2.5 text-xs font-bold text-[#5c49d6] transition-colors hover:bg-[#7360f2] hover:text-white"
                   >
                     <MessageCircle className="h-4 w-4" /> Viber
-                  </a>
-                  <a
-                    href={site.messengers[2].href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackIntent("telegram", activeName, activePrice)}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onOpenChange(false);
+                      openQuickOrder({ productName: activeName, price: activePrice, channel: "telegram", locale });
+                    }}
                     className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#229ed9]/30 bg-[#229ed9]/10 py-2.5 text-xs font-bold text-[#0088cc] transition-colors hover:bg-[#229ed9] hover:text-white"
                   >
                     <Send className="h-4 w-4" /> Telegram
-                  </a>
+                  </button>
                 </div>
                 <a
                   href={site.phoneHref}

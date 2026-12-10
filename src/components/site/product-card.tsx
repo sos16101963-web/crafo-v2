@@ -9,10 +9,9 @@ import { productPath } from "@/lib/slugs";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/store/cart";
+import { useQuickOrder } from "@/store/quick-order";
 import type { CategoryId, ProductGalleryItem, ProductVariant } from "@/lib/products";
 import type { Locale } from "@/lib/i18n";
-import { site } from "@/lib/site";
-import { trackIntent } from "@/lib/analytics";
 import { Stars } from "./stars";
 
 const ProductCardDialog = dynamic(
@@ -82,6 +81,7 @@ export function ProductCard({ product, locale }: { product: CardProduct; locale:
   const [open, setOpen] = useState(false);
   const [dialogLoaded, setDialogLoaded] = useState(false);
   const add = useCart((s) => s.add);
+  const openQuickOrder = useQuickOrder((s) => s.openQuickOrder);
 
   const variants = product.variants ?? [];
   const defaultVariant = variants.length > 0 ? variants[variants.length - 1] : undefined;
@@ -259,28 +259,24 @@ export function ProductCard({ product, locale }: { product: CardProduct; locale:
             {locale === "uk" ? "Швидке замовлення:" : "Быстрый заказ:"}
           </span>
           <div className="flex items-center gap-1.5">
-            <a
-              href={site.messengers[0].href}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackIntent("viber", activeName, activePrice)}
+            <button
+              type="button"
+              onClick={() => openQuickOrder({ productName: activeName, price: activePrice, channel: "viber", locale })}
               aria-label={locale === "uk" ? `Замовити «${activeName}» у Viber` : `Заказать «${activeName}» в Viber`}
               title="Viber"
               className="rounded-lg bg-[#7360f2]/10 px-2.5 py-1 text-[11px] font-bold text-[#5c49d6] transition-colors hover:bg-[#7360f2] hover:text-white"
             >
               Viber
-            </a>
-            <a
-              href={site.messengers[2].href}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackIntent("telegram", activeName, activePrice)}
+            </button>
+            <button
+              type="button"
+              onClick={() => openQuickOrder({ productName: activeName, price: activePrice, channel: "telegram", locale })}
               aria-label={locale === "uk" ? `Замовити «${activeName}» в Telegram` : `Заказать «${activeName}» в Telegram`}
               title="Telegram"
               className="rounded-lg bg-[#229ed9]/10 px-2.5 py-1 text-[11px] font-bold text-[#0088cc] transition-colors hover:bg-[#229ed9] hover:text-white"
             >
               Telegram
-            </a>
+            </button>
           </div>
         </div>
       </div>

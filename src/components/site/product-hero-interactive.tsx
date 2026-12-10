@@ -7,7 +7,7 @@ import { AddToCartButton } from "@/components/site/add-to-cart-button";
 import { QuickOrderButtons } from "@/components/site/quick-order-buttons";
 import { formatProductPrice } from "@/lib/products";
 import { site } from "@/lib/site";
-import { trackIntent } from "@/lib/analytics";
+import { useQuickOrder } from "@/store/quick-order";
 import { getDict } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n";
 import type { LandingProduct } from "./product-landing";
@@ -30,6 +30,7 @@ export function ProductHeroInteractive({
     undefined,
   );
   const [showSticky, setShowSticky] = useState(false);
+  const openQuickOrder = useQuickOrder((s) => s.openQuickOrder);
 
   useEffect(() => {
     const onScroll = () => setShowSticky(window.scrollY > 480);
@@ -194,16 +195,14 @@ export function ProductHeroInteractive({
               </p>
             </div>
             <div className="flex shrink-0 items-center gap-2">
-              <a
-                href={site.messengers[2].href}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackIntent("telegram", activeName, activePrice)}
+              <button
+                type="button"
+                onClick={() => openQuickOrder({ productName: activeName, price: activePrice, channel: "telegram", locale })}
                 aria-label="Telegram"
                 className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#229ed9]/40 bg-[#229ed9]/15 text-[#0088cc]"
               >
                 <Send className="h-4 w-4" />
-              </a>
+              </button>
               <AddToCartButton
                 productId={activeCartId}
                 productName={activeName}
