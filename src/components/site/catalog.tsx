@@ -8,6 +8,22 @@ import { cn } from "@/lib/utils";
 
 type SortMode = "default" | "price-asc" | "price-desc";
 type CategoryFilter = "all" | "sets" | "tiles" | "flowers" | "cheese";
+type BudgetFilter = "all" | "under250" | "250to500" | "above500";
+
+const BUDGET_CHIPS: Record<Locale, ReadonlyArray<{ id: BudgetFilter; label: string }>> = {
+  uk: [
+    { id: "all", label: "Будь-який бюджет" },
+    { id: "under250", label: "До 250 ₴ · Колегам" },
+    { id: "250to500", label: "250–500 ₴ · Рідним" },
+    { id: "above500", label: "Від 500 ₴ · VIP / Керівнику" },
+  ],
+  ru: [
+    { id: "all", label: "Любой бюджет" },
+    { id: "under250", label: "До 250 ₴ · Коллегам" },
+    { id: "250to500", label: "250–500 ₴ · Родным" },
+    { id: "above500", label: "От 500 ₴ · VIP / Руководителю" },
+  ],
+};
 
 const CATALOG_COPY = {
   uk: {
@@ -67,6 +83,7 @@ export function Catalog({
   const uk = locale === "uk";
   const cat = c.categories;
   const [active, setActive] = useState<CategoryFilter>("all");
+  const [budget, setBudget] = useState<BudgetFilter>("all");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortMode>("default");
   const [expanded, setExpanded] = useState(false);
@@ -100,6 +117,17 @@ export function Catalog({
     const q = query.trim().toLowerCase();
     const filtered = all.filter((p) => {
       if (active !== "all" && p.category !== active) return false;
+      if (budget !== "all") {
+        const prices = p.variants?.length ? p.variants.map((v) => v.price) : [p.price];
+        const matchesBudget = prices.some((pr) =>
+          budget === "under250"
+            ? pr <= 250
+            : budget === "250to500"
+              ? pr > 250 && pr <= 500
+              : pr > 500
+        );
+        if (!matchesBudget) return false;
+      }
       if (!q) return true;
       return (
         p.name.toLowerCase().includes(q) ||
@@ -112,10 +140,17 @@ export function Catalog({
     if (sort === "price-asc") return [...filtered].sort((a, b) => a.price - b.price);
     if (sort === "price-desc") return [...filtered].sort((a, b) => b.price - a.price);
     return filtered;
-  }, [all, active, query, sort]);
+  }, [all, active, budget, query, sort]);
 
   const handleCategoryChange = (id: CategoryFilter) => {
     setActive(id);
+    if (id !== "all") {
+      void ensureFullCatalog();
+    }
+  };
+
+  const handleBudgetChange = (id: BudgetFilter) => {
+    setBudget(id);
     if (id !== "all") {
       void ensureFullCatalog();
     }
@@ -157,12 +192,13 @@ export function Catalog({
     Boolean(initialLimit) &&
     !expanded &&
     active === "all" &&
+    budget === "all" &&
     !query.trim() &&
     sort === "default" &&
     totalAllCount > (initialLimit ?? 0);
 
   const displayedProducts =
-    initialLimit && !expanded && active === "all" && !query.trim() && sort === "default"
+    initialLimit && !expanded && active === "all" && budget === "all" && !query.trim() && sort === "default"
       ? visible.slice(0, initialLimit)
       : visible;
 
@@ -203,6 +239,30 @@ export function Catalog({
             );
           })}
         </nav>
+
+        {/* Швидкий фільтр за бюджетом (для подарунків колегам, рідним та VIP) */}
+        <div
+          className="mt-4 flex flex-wrap items-center justify-center gap-2"
+          role="group"
+          aria-label={uk ? "Фільтр за бюджетом" : "Фильтр по бюджету"}
+        >
+          {BUDGET_CHIPS[locale].map((chip) => (
+            <button
+              key={chip.id}
+              type="button"
+              onClick={() => handleBudgetChange(chip.id)}
+              aria-pressed={budget === chip.id}
+              className={cn(
+                "rounded-full border px-4 py-1.5 text-xs font-bold transition-all sm:text-[13px]",
+                budget === chip.id
+                  ? "border-gold-600 bg-gold-500/20 text-choco-900 shadow-xs"
+                  : "border-gold-500/25 bg-white/80 text-choco-600 hover:border-gold-500/50 hover:bg-white hover:text-choco-900"
+              )}
+            >
+              {chip.label}
+            </button>
+          ))}
+        </div>
 
         <div
           className="glass-surface mx-auto mt-8 max-w-3xl rounded-2xl border-gold-500/50 p-6 shadow-md"

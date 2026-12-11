@@ -93,6 +93,52 @@ export function BlogArticlePage({
         </div>
 
         <div className="mx-auto mt-10 max-w-3xl px-4 sm:px-6">
+          {(article.slug === "podarunky-na-sviatoho-mykolaia-shokolad" ||
+            article.slug === "podarki-na-den-svyatogo-nikolaya-shokolad") && (
+            <aside
+              className="mb-8 rounded-2xl border-2 border-gold-500/50 bg-gradient-to-br from-choco-900 via-choco-800 to-choco-900 p-5 text-cream shadow-lg sm:p-6"
+              aria-label={uk ? "Подарунки на Різдво та Новий рік 2027" : "Подарки на Рождество и Новый год 2027"}
+            >
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-300">
+                🎄 {uk ? "Свіжа підбірка грудня" : "Свежая подборка декабря"}
+              </p>
+              <h2 className="mt-1.5 font-display text-xl font-bold text-white sm:text-2xl">
+                {uk
+                  ? "Свято Миколая минуло — попереду Різдво та Новий рік 2027!"
+                  : "День Святого Николая прошёл — впереди Рождество и Новый год 2027!"}
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-cream/85">
+                {uk
+                  ? "Дивіться наш новий гід із подарунками на Різдво та Новий рік (від 130 ₴ до 880 ₴) і новинку сезону — престижну «Гранд Колекцію» на 24 цукерки (700 ₴)."
+                  : "Смотрите наш новый гид с подарками на Рождество и Новый год (от 130 ₴ до 880 ₴) и новинку сезона — престижную «Гранд Коллекцию» на 24 конфеты (700 ₴)."}
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2.5">
+                <Link
+                  href={
+                    uk
+                      ? "/blog/podarunky-na-rizdvo-ta-novyi-rik-2027-shokolad"
+                      : "/ru/blog/podarki-na-rozhdestvo-i-novyy-god-2027-shokolad"
+                  }
+                  className="btn-gold-luxe inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold sm:text-sm"
+                >
+                  {uk ? "Гід: Різдво та Новий рік 2027 →" : "Гид: Рождество и Новый год 2027 →"}
+                </Link>
+                <Link
+                  href={uk ? "/podarunky/grand-kolektsiya-24" : "/ru/podarunky/grand-kollektsiya-24"}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-gold-400/50 bg-white/10 px-4 py-2 text-xs font-bold text-gold-200 transition hover:bg-white/20 sm:text-sm"
+                >
+                  {uk ? "«Гранд Колекція» 24 шт. · 700 ₴" : "«Гранд Коллекция» 24 шт. · 700 ₴"}
+                </Link>
+                <Link
+                  href={uk ? "/katalog" : "/ru/katalog"}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 text-xs font-semibold text-cream/90 transition hover:bg-white/10 sm:text-sm"
+                >
+                  {uk ? "Увесь каталог" : "Весь каталог"}
+                </Link>
+              </div>
+            </aside>
+          )}
+
           {article.tldr && article.tldr.length > 0 && (
             <aside className="mb-8 rounded-2xl border-2 border-gold-500/30 bg-gold-500/10 p-5 sm:p-6" aria-label={uk ? "Короткий висновок" : "Краткий вывод"}>
               <div className="flex items-center gap-2">
