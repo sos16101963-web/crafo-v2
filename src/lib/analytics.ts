@@ -35,7 +35,7 @@ export function trackFb(name: string, params: Record<string, unknown> = {}) {
   }
 }
 
-/** Отправка сигнала намерения заказа в Telegram мастерской через Beacon API */
+/** Отправка сигнала намерения заказа в аналитику (GA4 / Clarity / Meta Pixel) */
 export function trackIntent(
   channel: "viber" | "telegram" | "phone" | "sommelier_add_to_cart",
   productName?: string,
@@ -51,34 +51,7 @@ export function trackIntent(
         ...(price ? { value: price, currency: "UAH" } : {}),
       });
     }
-
-    // Не отправляем в Telegram-бот пустые уведомления «Быстрый заказ» без телефона клиента:
-    // все быстрые заказы Viber/Telegram теперь проходят через форму с обязательным телефоном и /api/checkout.
-    if (channel === "viber" || channel === "telegram" || channel === "phone") {
-      return;
-    }
-
-    let source = "Прямий перехід на сайт";
-    try {
-      const stored = sessionStorage.getItem("crafo_traffic_source");
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        if (parsed.source) source = parsed.source;
-      }
-    } catch {}
-
-    const payload = JSON.stringify({ channel, productName, price, source });
-
-    if (navigator.sendBeacon) {
-      const blob = new Blob([payload], { type: "application/json" });
-      navigator.sendBeacon("/api/analytics/intent", blob);
-    } else {
-      fetch("/api/analytics/intent", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: payload,
-        keepalive: true,
-      });
-    }
-  } catch {}
+  } catch {
+    /* аналитика не должна ломать сайт */
+  }
 }

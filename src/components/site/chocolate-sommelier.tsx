@@ -24,6 +24,7 @@ import {
 import { catalogFor, formatProductPrice, type Product } from "@/lib/products";
 import { productPath } from "@/lib/slugs";
 import { useCart } from "@/store/cart";
+import { useQuickOrder } from "@/store/quick-order";
 import { toast } from "sonner";
 import { trackIntent } from "@/lib/analytics";
 import type { Locale } from "@/lib/i18n";
@@ -635,6 +636,7 @@ export function ChocolateSommelier({
   const [budget, setBudget] = useState<BudgetKey>("any");
 
   const add = useCart((s) => s.add);
+  const openQuickOrder = useQuickOrder((s) => s.openQuickOrder);
   const allProducts = useMemo(() => catalogFor(locale), [locale]);
 
   // Matching algorithm
@@ -709,32 +711,6 @@ export function ChocolateSommelier({
     toast.success(uk ? "Додано до кошика!" : "Добавлено в корзину!", {
       description: `«${product.name}» — ${formatProductPrice(product, locale)}`,
     });
-  };
-
-  const getMessengerLink = (product: Product, messenger: "telegram" | "viber") => {
-    const recObj = RECIPIENTS.find((r) => r.key === recipient);
-    const emoObj = EMOTIONS.find((e) => e.key === emotion);
-    const recLabel = uk ? recObj?.labelUk : recObj?.labelRu;
-    const emoLabel = uk ? emoObj?.labelUk : emoObj?.labelRu;
-
-    const message = uk
-      ? `Доброго дня! Пройшов тест «Шоколадний сомельє» на сайті:\n` +
-        `• Одержувач: ${recLabel}\n` +
-        `• Бажаний ефект: ${emoLabel}\n` +
-        `• Рекомендований набір: ${product.name} (${product.price} ₴)\n` +
-        `• Промокод сомельє: SOMELIER10 (-10%)\n\n` +
-        `Хочу замовити зі знижкою або уточнити наявність!`
-      : `Здравствуйте! Прошёл тест «Шоколадный сомелье» на сайте:\n` +
-        `• Получатель: ${recLabel}\n` +
-        `• Желаемый эффект: ${emoLabel}\n` +
-        `• Рекомендованный набор: ${product.name} (${product.price} ₴)\n` +
-        `• Промокод сомелье: SOMELIER10 (-10%)\n\n` +
-        `Хочу заказать со скидкой или уточнить наличие!`;
-
-    if (messenger === "telegram") {
-      return `https://t.me/craftchococomua?text=${encodeURIComponent(message)}`;
-    }
-    return `viber://chat?number=%2B380633190460`;
   };
 
   const handleReset = () => {
@@ -1135,18 +1111,26 @@ export function ChocolateSommelier({
 
                       {/* Кнопки */}
                       <div className="mt-4 space-y-2">
-                        {/* Telegram быстрая покупка со скидкой */}
-                        <a
-                          href={getMessengerLink(p, "telegram")}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                        {/* Telegram быстрая покупка со скидкой через обязательную форму телефона */}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            openQuickOrder({
+                              productName: uk
+                                ? `${p.name} (Сомельє -10% · SOMELIER10)`
+                                : `${p.name} (Сомелье -10% · SOMELIER10)`,
+                              price: Math.round(p.price * 0.9),
+                              channel: "telegram",
+                              locale,
+                            })
+                          }
                           className="flex w-full items-center justify-center gap-2 rounded-xl bg-gold-600 px-4 py-2.5 text-xs font-bold text-choco-950 shadow-sm transition-all hover:bg-gold-500 hover:shadow-md"
                         >
                           <Send className="h-3.5 w-3.5" />
                           {uk
                             ? "Замовити зі знижкою 10% в Telegram"
                             : "Заказать со скидкой 10% в Telegram"}
-                        </a>
+                        </button>
 
                         {/* В корзину + Детали */}
                         <div className="grid grid-cols-2 gap-2">
