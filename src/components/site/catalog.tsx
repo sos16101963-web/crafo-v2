@@ -264,8 +264,25 @@ export function Catalog({
           ))}
         </div>
 
+        {/* Новорічний подарунок від майстра: +3 авторські цукерки від 380 ₴ */}
         <div
-          className="glass-surface mx-auto mt-8 max-w-3xl rounded-2xl border-gold-500/50 p-6 shadow-md"
+          className="mx-auto mt-7 max-w-3xl rounded-2xl border border-gold-500/60 bg-gradient-to-r from-choco-950 via-[#2a170b] to-choco-950 px-5 py-4 text-center text-cream shadow-lg"
+          role="note"
+          aria-label={uk ? "Новорічний подарунок від майстра" : "Новогодний подарок от мастера"}
+        >
+          <p className="text-sm font-bold leading-relaxed sm:text-[15px]">
+            <span className="mr-1.5 text-base" aria-hidden="true">🎁</span>
+            <span className="text-gold-300">
+              {uk ? "Новорічний подарунок від майстра:" : "Новогодний подарок от мастера:"}
+            </span>{" "}
+            {uk
+              ? "до кожного замовлення від 380 ₴ додаємо +3 авторські цукерки на пробу та святкову листівку безкоштовно!"
+              : "к каждому заказу от 380 ₴ добавляем +3 авторские конфеты на пробу и праздничную открытку бесплатно!"}
+          </p>
+        </div>
+
+        <div
+          className="glass-surface mx-auto mt-6 max-w-3xl rounded-2xl border-gold-500/50 p-6 shadow-md"
           aria-label={uk ? "Рекомендація майстра" : "Рекомендация мастера"}
         >
           <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-gold-700">

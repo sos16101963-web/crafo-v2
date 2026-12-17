@@ -157,6 +157,14 @@ export function QuickOrderModal() {
             <p className="mt-0.5 text-base font-extrabold text-gold-700">
               {price.toLocaleString(uk ? "uk-UA" : "ru-RU")} ₴
             </p>
+            {price >= 380 && (
+              <p className="mt-1.5 inline-flex items-center gap-1 rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[11px] font-bold text-emerald-800">
+                🎁{" "}
+                {uk
+                  ? "+3 авторські цукерки на пробу та листівка у подарунок!"
+                  : "+3 авторские конфеты на пробу и открытка в подарок!"}
+              </p>
+            )}
           </div>
           <button
             type="button"

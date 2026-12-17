@@ -49,7 +49,7 @@ export function CartSheet({ locale }: { locale: Locale }) {
     [items, catalog]
   );
 
-  // Якщо в кошику є інші товари, для набору set-four («Чотири настрої») діє спец-знижка 30% (100 ₴ замість 130 ₴)
+  // Якщо в кошику є інші товари, для набору set-four («Чотири настрої») діє спец-знижка (100 ₴ замість 145 ₴)
   const hasOtherItems = lines.some((l) => l.id !== "set-four");
   const getItemPrice = (id: string, regularPrice: number) => {
     if (id === "set-four" && hasOtherItems) return 100;
@@ -57,6 +57,9 @@ export function CartSheet({ locale }: { locale: Locale }) {
   };
 
   const total = lines.reduce((acc, l) => acc + getItemPrice(l.id, l.product.price) * l.qty, 0);
+  const giftFrom = 380;
+  const giftProgress = Math.min(100, Math.round((total / giftFrom) * 100));
+  const giftRemaining = Math.max(0, giftFrom - total);
   const freeFrom = site.freeShippingFrom;
   const progress = Math.min(100, Math.round((total / freeFrom) * 100));
   const remaining = Math.max(0, freeFrom - total);
@@ -195,8 +198,34 @@ export function CartSheet({ locale }: { locale: Locale }) {
           </div>
         ) : (
           <>
-            {/* Единая прокручиваемая область: прогресс доставки + товары + спец-предложение — ничего не сжимается на невысоких экранах */}
+            {/* Единая прокручиваемая область: подарок от мастера + прогресс доставки + товары + спец-предложение */}
             <div data-lenis-prevent className="flex-1 min-h-0 overflow-y-auto overscroll-contain scrollbar-thin">
+              {/* Новорічний подарунок від майстра: +3 цукерки від 380 ₴ */}
+              <div className="border-b border-gold-500/30 bg-gradient-to-r from-gold-500/15 via-cream-100 to-gold-500/15 px-5 sm:px-6 py-3">
+                {total >= giftFrom ? (
+                  <p className="text-xs sm:text-[13px] font-bold leading-snug text-emerald-800">
+                    🎁{" "}
+                    {locale === "uk"
+                      ? "Новорічний подарунок активовано! До замовлення додаємо +3 авторські цукерки на пробу та святкову листівку безкоштовно."
+                      : "Новогодний подарок активирован! К заказу добавляем +3 авторские конфеты на пробу и праздничную открытку бесплатно."}
+                  </p>
+                ) : (
+                  <>
+                    <p className="text-xs sm:text-[13px] font-bold leading-snug text-choco-900">
+                      🎁{" "}
+                      {locale === "uk"
+                        ? `Додайте ще на ${formatPrice(giftRemaining, locale)} — і отримайте +3 авторські цукерки на пробу та листівку безкоштовно!`
+                        : `Добавьте ещё на ${formatPrice(giftRemaining, locale)} — и получите +3 авторские конфеты на пробу и открытку бесплатно!`}
+                    </p>
+                    <Progress
+                      value={giftProgress}
+                      className="mt-1.5 h-1.5 bg-choco-900/10 [&>div]:bg-emerald-600"
+                      aria-label={locale === "uk" ? "Прогрес до новорічного подарунку" : "Прогресс до новогоднего подарка"}
+                    />
+                  </>
+                )}
+              </div>
+
               <div className="border-b border-border px-5 sm:px-6 py-3.5">
                 {total >= freeFrom ? (
                   <p className="flex items-center gap-2 text-sm font-semibold text-green-800">
@@ -366,7 +395,7 @@ export function CartSheet({ locale }: { locale: Locale }) {
                       <div className="mt-1.5 flex items-center justify-between gap-2">
                         <div className="flex items-baseline gap-1.5 whitespace-nowrap">
                           <span className="font-display text-sm font-bold text-choco-950">100 ₴</span>
-                          <span className="text-xs text-choco-400 line-through">130 ₴</span>
+                          <span className="text-xs text-choco-400 line-through">145 ₴</span>
                         </div>
                         <Button
                           type="button"

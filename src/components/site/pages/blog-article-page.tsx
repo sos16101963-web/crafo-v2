@@ -109,8 +109,8 @@ export function BlogArticlePage({
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-cream/85">
                 {uk
-                  ? "Дивіться наш новий гід із подарунками на Різдво та Новий рік (від 130 ₴ до 880 ₴) і новинку сезону — престижну «Гранд Колекцію» на 24 цукерки (700 ₴)."
-                  : "Смотрите наш новый гид с подарками на Рождество и Новый год (от 130 ₴ до 880 ₴) и новинку сезона — престижную «Гранд Коллекцию» на 24 конфеты (700 ₴)."}
+                  ? "Дивіться наш новий гід із подарунками на Різдво та Новий рік (від 145 ₴ до 970 ₴) і новинку сезону — престижну «Гранд Колекцію» на 24 цукерки (770 ₴)."
+                  : "Смотрите наш новый гид с подарками на Рождество и Новый год (от 145 ₴ до 970 ₴) и новинку сезона — престижную «Гранд Коллекцию» на 24 конфеты (770 ₴)."}
               </p>
               <div className="mt-4 flex flex-wrap gap-2.5">
                 <Link
@@ -127,7 +127,7 @@ export function BlogArticlePage({
                   href={uk ? "/podarunky/grand-kolektsiya-24" : "/ru/podarunky/grand-kollektsiya-24"}
                   className="inline-flex items-center gap-1.5 rounded-full border border-gold-400/50 bg-white/10 px-4 py-2 text-xs font-bold text-gold-200 transition hover:bg-white/20 sm:text-sm"
                 >
-                  {uk ? "«Гранд Колекція» 24 шт. · 700 ₴" : "«Гранд Коллекция» 24 шт. · 700 ₴"}
+                  {uk ? "«Гранд Колекція» 24 шт. · 770 ₴" : "«Гранд Коллекция» 24 шт. · 770 ₴"}
                 </Link>
                 <Link
                   href={uk ? "/katalog" : "/ru/katalog"}
