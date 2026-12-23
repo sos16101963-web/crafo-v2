@@ -15,6 +15,7 @@ export function QuickOrderModal() {
     useQuickOrder();
 
   const [channel, setChannel] = useState<QuickOrderChannel>(initialChannel);
+  const [express, setExpress] = useState(false);
   const [phone, setPhone] = useState("");
   const [name, setName] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -24,6 +25,7 @@ export function QuickOrderModal() {
   useEffect(() => {
     if (open) {
       setChannel(initialChannel);
+      setExpress(false);
       setError("");
       setDoneOrderNumber(null);
     }
@@ -45,6 +47,8 @@ export function QuickOrderModal() {
   const isPhoneValid = digits >= 9;
   const messengerHref = channel === "viber" ? site.messengers[0].href : site.messengers[2].href;
   const channelLabel = channel === "viber" ? "Viber" : "Telegram";
+  const expressPrice = Math.round(price * 1.2);
+  const finalPrice = express ? expressPrice : price;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -75,9 +79,17 @@ export function QuickOrderModal() {
       name.trim() ||
       (uk ? `Швидке замовлення (${channelLabel})` : `Быстрый заказ (${channelLabel})`);
 
-    const noteText = uk
-      ? `⚡ Швидке замовлення · зв'язатися у ${channelLabel}`
-      : `⚡ Быстрый заказ · связаться в ${channelLabel}`;
+    const noteText = express
+      ? uk
+        ? `🔥 ЕКСПРЕС 24 ГОД (+20% поза чергою) · Швидке замовлення · зв'язатися у ${channelLabel}`
+        : `🔥 ЭКСПРЕСС 24 ЧАСА (+20% вне очереди) · Быстрый заказ · связаться в ${channelLabel}`
+      : uk
+        ? `⚡ Швидке замовлення (стандарт 2–3 дні) · зв'язатися у ${channelLabel}`
+        : `⚡ Быстрый заказ (стандарт 2–3 дня) · связаться в ${channelLabel}`;
+
+    const itemName = express
+      ? `${productName} (${uk ? "⚡ Експрес 24 год +20%" : "⚡ Экспресс 24 ч +20%"})`
+      : productName;
 
     try {
       const res = await fetch("/api/checkout", {
@@ -86,8 +98,8 @@ export function QuickOrderModal() {
         body: JSON.stringify({
           name: cleanName,
           phone: phone.trim(),
-          items: [{ name: productName, qty: 1, price }],
-          total: price,
+          items: [{ name: itemName, qty: 1, price: finalPrice }],
+          total: finalPrice,
           locale,
           source: trafficSource,
           note: noteText,
@@ -104,17 +116,17 @@ export function QuickOrderModal() {
       }
 
       // Фіксуємо реальну покупку в GA4 та Meta Pixel (для точного навчання реклами!)
-      trackEvent("purchase", { currency: "UAH", value: price, method: `quick_${channel}` });
+      trackEvent("purchase", { currency: "UAH", value: finalPrice, method: `quick_${channel}` });
       trackFb("Purchase", {
         currency: "UAH",
-        value: price,
+        value: finalPrice,
         num_items: 1,
-        content_name: productName,
+        content_name: itemName,
       });
       trackFb("Contact", {
-        content_name: productName,
+        content_name: itemName,
         content_category: channel,
-        value: price,
+        value: finalPrice,
         currency: "UAH",
       });
 
@@ -155,9 +167,14 @@ export function QuickOrderModal() {
               {productName}
             </h3>
             <p className="mt-0.5 text-base font-extrabold text-gold-700">
-              {price.toLocaleString(uk ? "uk-UA" : "ru-RU")} ₴
+              {finalPrice.toLocaleString(uk ? "uk-UA" : "ru-RU")} ₴
+              {express && (
+                <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900">
+                  {uk ? "⚡ Експрес 24 год (+20%)" : "⚡ Экспресс 24 ч (+20%)"}
+                </span>
+              )}
             </p>
-            {price >= 380 && (
+            {finalPrice >= 380 && (
               <p className="mt-1.5 inline-flex items-center gap-1 rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[11px] font-bold text-emerald-800">
                 🎁{" "}
                 {uk
@@ -252,6 +269,47 @@ export function QuickOrderModal() {
               </div>
             </div>
 
+            {/* Термін виготовлення: Стандарт 2–3 дні або Експрес за 24 години (+20%) */}
+            <div>
+              <span className="text-xs font-semibold text-choco-700">
+                {uk ? "Термін виготовлення:" : "Срок изготовления:"}
+              </span>
+              <div className="mt-1.5 grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setExpress(false)}
+                  className={`flex flex-col items-center justify-center rounded-xl border px-2.5 py-2 text-center transition ${
+                    !express
+                      ? "border-choco-900 bg-choco-900 text-cream shadow-sm"
+                      : "border-choco-200 bg-white text-choco-700 hover:border-choco-400"
+                  }`}
+                >
+                  <span className="text-xs font-bold">
+                    {uk ? "📅 Стандарт (2–3 дні)" : "📅 Стандарт (2–3 дня)"}
+                  </span>
+                  <span className={`text-[11px] font-semibold ${!express ? "text-gold-300" : "text-choco-500"}`}>
+                    {price.toLocaleString(uk ? "uk-UA" : "ru-RU")} ₴
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setExpress(true)}
+                  className={`flex flex-col items-center justify-center rounded-xl border px-2.5 py-2 text-center transition ${
+                    express
+                      ? "border-amber-600 bg-amber-600 text-white shadow-sm"
+                      : "border-amber-500/40 bg-amber-50 text-amber-950 hover:border-amber-600"
+                  }`}
+                >
+                  <span className="text-xs font-bold">
+                    {uk ? "⚡ Експрес 24 год (+20%)" : "⚡ Экспресс 24 ч (+20%)"}
+                  </span>
+                  <span className={`text-[11px] font-semibold ${express ? "text-amber-100" : "text-amber-800"}`}>
+                    {expressPrice.toLocaleString(uk ? "uk-UA" : "ru-RU")} ₴ · {uk ? "поза чергою" : "вне очереди"}
+                  </span>
+                </button>
+              </div>
+            </div>
+
             {/* Обов'язковий телефон */}
             <label className="block">
               <span className="text-xs font-bold text-choco-900">
@@ -306,7 +364,7 @@ export function QuickOrderModal() {
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
                 <span>
-                  ⚡ {uk ? `Замовити зараз (${price} ₴)` : `Заказать сейчас (${price} ₴)`}
+                  ⚡ {uk ? `Замовити зараз (${finalPrice} ₴)` : `Заказать сейчас (${finalPrice} ₴)`}
                 </span>
               )}
             </button>
