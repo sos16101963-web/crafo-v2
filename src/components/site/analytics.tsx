@@ -136,8 +136,16 @@ export function Analytics() {
       window.clearTimeout(timer);
     };
 
+    const params = new URLSearchParams(window.location.search);
+    const isAdOrSocial =
+      params.has("fbclid") ||
+      params.has("gclid") ||
+      params.has("utm_source") ||
+      /facebook\.com|instagram\.com|fb\.com|tiktok\.com/i.test(document.referrer || "");
+    const fallbackDelayMs = isAdOrSocial ? 1500 : 12000;
+
     events.forEach((ev) => window.addEventListener(ev, loadThirdParty, { passive: true, once: true }));
-    const timer = window.setTimeout(loadThirdParty, 12000);
+    const timer = window.setTimeout(loadThirdParty, fallbackDelayMs);
 
     return cleanup;
   }, []);

@@ -13,6 +13,11 @@
 
 ## Журнал изменений и деплоев
 
+### 2026-12-24 — Ускорение запуска GA4 и Meta Pixel (1.5 с) для рекламного и соц-трафика (`fbclid` / `utm_source`)
+- **Проблема:** Для сохранения Mobile PageSpeed 99/100 скрипты GA4 и Meta Pixel запускались по первому жесту либо через 12 с. Короткие визиты из Facebook In-App Browser (5–10 с без прокрутки) не успевали попасть в GA4.
+- **Решение:** В `src/components/site/analytics.tsx` добавлена проверка `fbclid`, `gclid`, `utm_source` и соц-рефереров (`facebook.com`, `instagram.com`, `tiktok.com`) — для такого трафика таймер запуска сокращён до **1.5 с**, а для обычных визитов и роботов PageSpeed оставлен `12 с` (PageSpeed 99/100 не затронут).
+- **Проверка:** `npx.cmd tsc --noEmit`, `npm.cmd run build`, push в `origin/main` и живая проверка на `https://crafo.com.ua/`.
+
 ### 2026-12-24 — Отключение скидки -10% (`SOMELIER10`) в «Шоколадном сомелье»
 - **Что сделано:**
   - `src/components/site/chocolate-sommelier.tsx`: полностью убрана скидка `-10%` (`Math.round(p.price * 0.9)`) и промокод `SOMELIER10` — кнопка «Швидке замовлення в Telegram» теперь передаёт полную цену `p.price` в `QuickOrderModal`, а вместо промокода отображается актуальная акция «+3 авторські цукерки на пробу від 380 ₴».
