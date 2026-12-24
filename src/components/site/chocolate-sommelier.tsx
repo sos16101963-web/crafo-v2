@@ -942,28 +942,14 @@ export function ChocolateSommelier({
               </div>
             </div>
 
-            {/* Панель сброса и бонус промокод */}
+            {/* Панель сброса и новорічний подарунок від майстра */}
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-gold-500/10 p-3.5 border border-gold-500/25">
               <div className="flex items-center gap-2">
                 <Gift className="h-4 w-4 text-gold-700 shrink-0" />
                 <span className="text-xs font-medium text-choco-900">
-                  {uk ? (
-                    <>
-                      Спеціальний бонус: промокод{" "}
-                      <strong className="rounded bg-gold-500/20 px-1.5 py-0.5 text-choco-950 font-bold">
-                        SOMELIER10
-                      </strong>{" "}
-                      (-10% на будь-який підібраний набір при замовленні у месенджері)
-                    </>
-                  ) : (
-                    <>
-                      Специальный бонус: промокод{" "}
-                      <strong className="rounded bg-gold-500/20 px-1.5 py-0.5 text-choco-950 font-bold">
-                        SOMELIER10
-                      </strong>{" "}
-                      (-10% на любой подобранный набор при заказе в мессенджере)
-                    </>
-                  )}
+                  {uk
+                    ? "Новорічний подарунок від майстра: до замовлення від 380 ₴ додаємо +3 авторські цукерки на пробу та святкову листівку безкоштовно!"
+                    : "Новогодний подарок от мастера: к заказу от 380 ₴ добавляем +3 авторские конфеты на пробу и праздничную открытку бесплатно!"}
                 </span>
               </div>
               <button
@@ -1101,25 +1087,24 @@ export function ChocolateSommelier({
                             {formatProductPrice(p, locale)}
                           </span>
                         </div>
-                        <div className="text-right">
-                          <span className="inline-block rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 border border-emerald-200">
-                            {uk ? "Зі знижкою:" : "Со скидкой:"}{" "}
-                            {Math.round(p.price * 0.9)} ₴
-                          </span>
-                        </div>
+                        {p.price >= 380 && (
+                          <div className="text-right">
+                            <span className="inline-block rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 border border-emerald-200">
+                              🎁 {uk ? "+3 цукерки у подарунок" : "+3 конфеты в подарок"}
+                            </span>
+                          </div>
+                        )}
                       </div>
 
                       {/* Кнопки */}
                       <div className="mt-4 space-y-2">
-                        {/* Telegram быстрая покупка со скидкой через обязательную форму телефона */}
+                        {/* Telegram быстрая покупка через обязательную форму телефона */}
                         <button
                           type="button"
                           onClick={() =>
                             openQuickOrder({
-                              productName: uk
-                                ? `${p.name} (Сомельє -10% · SOMELIER10)`
-                                : `${p.name} (Сомелье -10% · SOMELIER10)`,
-                              price: Math.round(p.price * 0.9),
+                              productName: p.name,
+                              price: p.price,
                               channel: "telegram",
                               locale,
                             })
@@ -1128,8 +1113,8 @@ export function ChocolateSommelier({
                         >
                           <Send className="h-3.5 w-3.5" />
                           {uk
-                            ? "Замовити зі знижкою 10% в Telegram"
-                            : "Заказать со скидкой 10% в Telegram"}
+                            ? "Швидке замовлення в Telegram"
+                            : "Быстрый заказ в Telegram"}
                         </button>
 
                         {/* В корзину + Детали */}

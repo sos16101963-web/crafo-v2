@@ -40,7 +40,7 @@ export function GeoTsukerkyPage({ locale, path }: { locale: Locale; path: string
           { occasion: "Мамі, бабусі або на ювілей", id: "set-sixteen", name: "«Свято без приводу»", spec: "130 г · 16 цукерок, 4 ганаші", price: "від 495 ₴" },
           { occasion: "Чоловіку під каву чи віскі", id: "bars-fruit", name: "«Відпочинок після роботи»", spec: "300 г · 10 брусків по 30 г", price: "550 ₴" },
         ],
-        guideSommelier: "Пройти тест «Шоколадний сомельє» зі знижкою -10% (SOMELIER10) →",
+        guideSommelier: "Пройти тест «Шоколадний сомельє» за 20 секунд →",
       }
     : {
         kicker: "Конфеты · Харьков",
@@ -62,7 +62,7 @@ export function GeoTsukerkyPage({ locale, path }: { locale: Locale; path: string
           { occasion: "Маме, бабушке или на юбилей", id: "set-sixteen", name: "«Праздник без повода»", spec: "130 г · 16 конфет, 4 ганаша", price: "от 495 ₴" },
           { occasion: "Мужчине к кофе или виски", id: "bars-fruit", name: "«Отдых после работы»", spec: "300 г · 10 брусков по 30 г", price: "550 ₴" },
         ],
-        guideSommelier: "Пройти тест «Шоколадный сомелье» со скидкой -10% (SOMELIER10) →",
+        guideSommelier: "Пройти тест «Шоколадный сомелье» за 20 секунд →",
       };
 
   return (

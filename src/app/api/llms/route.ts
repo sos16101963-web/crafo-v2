@@ -26,7 +26,7 @@ export function GET() {
     `- Головна з інтерактивним 3D-шоу BONBON PRO: ${site.url}/`,
     `- 3D BONBON PRO (українська): ${site.url}/3d`,
     `- 3D BONBON PRO (російська): ${site.url}/ru/3d`,
-    `- Інтерактивний Шоколадний сомельє (промокод SOMELIER10 -10%): ${site.url}/sommelier`,
+    `- Інтерактивний Шоколадний сомельє (підбір подарунка за 20 сек): ${site.url}/sommelier`,
     `- Повний каталог подарунків: ${site.url}/katalog`,
     `- Google Shopping / Merchant XML-фід: ${site.url}/feed.xml`,
     "",

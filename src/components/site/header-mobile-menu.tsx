@@ -58,9 +58,6 @@ export function HeaderMobileMenu({
               <span>✨</span>
               <span>{locale === "uk" ? "Шоколадний сомельє" : "Шоколадный сомелье"}</span>
             </span>
-            <span className="rounded-full bg-gold-500 px-2 py-0.5 text-xs font-bold text-choco-950">
-              -10%
-            </span>
           </a>
           {nav.map((link) => (
             <a
